@@ -1,0 +1,63 @@
+# The settings of the vendored aim1 package (src/aim1) that the SlideWAS code uses: where the packed
+# embeddings, bags and labels are, which tile grid each encoder uses, and the training recipe of the
+# mean-pooling and ABMIL baselines. `${SLIDEWAS_DATA}` is the data root (see configs/env.sh).
+
+paths:
+  data_root: "${SLIDEWAS_DATA}"
+  work_root: "${SLIDEWAS_DATA}/aim1"
+  outputs:
+    labels: "${SLIDEWAS_DATA}/aim1/labels/v1"     # label tables of each cohort
+    packed: "${SLIDEWAS_DATA}/aim1/packed/v1"     # packed tile embeddings and their index, per cohort and encoder
+    bags: "${SLIDEWAS_DATA}/aim1/bags/v1"         # the slides and tiles of each patient's bag
+
+# The tile grid of each encoder (magnification and patch size in pixels).
+trident:
+  grids:
+    G112: {mag: 20, patch_size: 224, encoders: [virchow2]}
+    G128: {mag: 20, patch_size: 256, encoders: [uni_v2, gigapath, gigapath-flash]}
+    G256h: {mag: 20, patch_size: 512, encoders: [conch_v15]}
+    G256l: {mag: 10, patch_size: 256, encoders: [ctranspath]}
+
+# The baselines' trainer. The score column of class c is score_<c>; for a binary task, class 1 is the
+# positive class.
+training:
+  tasks:
+    T1: {cohorts: [tcga_brca], classes: [0, 1]}
+    T2: {cohorts: [tcga_brca], classes: [0, 1]}
+    T3: {cohorts: [tcga_brca], classes: [0, 1]}
+    T4: {cohorts: [tcga_brca], classes: [0, 1]}
+    T5: {cohorts: [tcga_brca], classes: [LumA, LumB, Basal, HER2E]}
+    T6: {cohorts: [tcga_brca], classes: [0, 1]}
+    T7: {cohorts: [tcga_brca], classes: [0, 1]}
+    T8: {cohorts: [tcga_brca], classes: [0, 1]}
+    T9: {cohorts: [tcga_brca], classes: [0, 1]}
+    T10: {cohorts: [tcga_brca], classes: [0, 1]}
+    T11: {cohorts: [tcga_brca], classes: [0, 1]}
+    F1: {cohorts: [camelyon16, camelyon17], classes: [0, 1]}
+    F2: {cohorts: [camelyon16, camelyon17], classes: [0, 1]}
+  # The label table of each cohort (below paths.outputs.labels) and its bag column.
+  label_tables:
+    tcga_brca: {file: tcga_labels.parquet, key: patient_id}
+    camelyon16: {file: camelyon_labels.parquet, key: slide_id}
+    camelyon17: {file: camelyon_labels.parquet, key: slide_id}
+  aggregators:
+    mean: {dropout: 0.25}                                # dropout on the bag mean, then a linear head
+    abmil: {hidden: 256, attention: 128, dropout: 0.25}  # gated ABMIL (Ilse et al. 2018)
+  # Each configuration is tried at seed 0 for each task, encoder, aggregator and outer fold; the best
+  # inner-validation metric selects one (ties: the first).
+  hparam_grid:
+    - {lr: 1.0e-4, weight_decay: 1.0e-4}
+    - {lr: 1.0e-4, weight_decay: 1.0e-2}
+    - {lr: 5.0e-4, weight_decay: 1.0e-4}
+    - {lr: 5.0e-4, weight_decay: 1.0e-2}
+  optimizer: adamw            # one bag for each step, float32
+  max_epochs: 100
+  # Stop when the class-weighted inner-validation loss has not improved for `patience` epochs; keep the
+  # model of the epoch with the lowest loss.
+  early_stopping: {monitor: val_loss, patience: 10}
+  class_weights: balanced     # n / (classes * n_c) on the training bags of the split
+  final_model: {epochs: median_best_epoch, threshold: median_threshold}
+  validation_draw: 0
+  save_models: [A0]
+  attention: {arm: A0, aggregator: abmil, seed: 0}   # the runs that save the attention of every tile
+  fits_per_gpu: 4

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# The data root (see configs/env.sh); no data are kept in the repository
+/data/

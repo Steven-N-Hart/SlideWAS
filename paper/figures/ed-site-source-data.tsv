@@ -1,0 +1,16 @@
+# Extended Data Fig. 4: site audit of each SlideWAS score, one row per run (x11_site/split_score.tsv); a: site_marked_strings_pct (share of the strings the score uses that mark site) and site_marked_weight_pct (share of the score weight they carry, mean over test patients); b: auroc_all, auroc_without_site_marked, auroc_site_marked_only (pooled test folds)
+run	trait	p_threshold	strings_used	strings_marking_site	site_marked_strings_pct	site_marked_weight_pct	auroc_all	auroc_without_site_marked	auroc_site_marked_only	auroc_change_without
+T1	Lobular vs ductal	1e-06	1331	762	57.2502	69.2974	0.960884	0.954302	0.957525	-0.00658142
+T2	ER	0.001	3533	2223	62.921	68.7486	0.861464	0.852031	0.854227	-0.00943291
+T3	PR	0.05	10030	6634	66.1416	67.304	0.783098	0.776875	0.765294	-0.00622346
+T4	HER2	0.05	3919	2731	69.6861	74.1829	0.606955	0.646024	0.584971	0.0390689
+T5_LumA	PAM50 LumA	0.01	9199	5891	64.0396	66.6474	0.879304	0.877501	0.871242	-0.00180277
+T5_LumB	PAM50 LumB	0.01	2412	1613	66.874	72.0507	0.727837	0.705014	0.715015	-0.0228238
+T5_Basal	PAM50 Basal	1e-06	1204	693	57.5581	72.566	0.905135	0.892751	0.897548	-0.0123832
+T5_HER2E	PAM50 HER2-enriched	0.05	3439	2518	73.219	77.218	0.761913	0.731764	0.748132	-0.0301494
+T6	TP53	0.001	3483	2030	58.2831	65.2324	0.831718	0.830797	0.81508	-0.000920948
+T7	PIK3CA	0.05	5438	3519	64.7113	69.1207	0.630716	0.645229	0.610441	0.0145134
+T8	CDH1	0.05	6264	4356	69.5402	73.2854	0.866475	0.849233	0.856809	-0.017242
+T9	HRD high	0.01	3356	2239	66.7163	72.3725	0.788359	0.797509	0.764852	0.00914943
+T10	Leukocyte fraction	0.001	1309	799	61.039	69.3238	0.74602	0.733387	0.729779	-0.0126334
+T11	Nodal status	0.01	1490	1041	69.8658	72.0625	0.606719	0.594108	0.60608	-0.0126113

@@ -1,0 +1,75 @@
+# Extended Data Fig. 2: panels a and b: the 62 external fits (31 subsets x 2 budgets); panel c: the 11 tasks (auroc_T, lo_T: TCGA codebook and its lower 95% bound; auroc_E: external codebook; auroc_T2: second TCGA seed)
+fit	studies	budget	effective_strings	coverage	purity_gigapath	purity_virchow2	panel	task	calls_T	calls_E	calls_T2	auroc_T	lo_T	auroc_E	auroc_T2	ratio_E	ratio_T2
+bcnb__b04	bcnb	b04	719.351	0.877167	0.423455	0.529637	a,b										
+bcnb__full	bcnb	full	770.337	0.875598	0.421469	0.52624	a,b										
+cptac_brca__b04	cptac_brca	b04	571.192	0.873695	0.417378	0.51971	a,b										
+cptac_brca__full	cptac_brca	full	559.841	0.874924	0.415723	0.5163	a,b										
+herohe__b04	herohe	b04	3111.44	0.820071	0.449407	0.563321	a,b										
+herohe__full	herohe	full	3527	0.819715	0.450071	0.56267	a,b										
+camelyon16__b04	camelyon16	b04	660.403	0.903809	0.398255	0.48306	a,b										
+camelyon16__full	camelyon16	full	834.641	0.900367	0.401122	0.488659	a,b										
+camelyon17__b04	camelyon17	b04	701.417	0.909237	0.407916	0.501933	a,b										
+camelyon17__full	camelyon17	full	821.645	0.900015	0.409621	0.506841	a,b										
+bcnb+cptac_brca__b04	bcnb+cptac_brca	b04	374.121	0.892525	0.40981	0.508017	a,b										
+bcnb+cptac_brca__full	bcnb+cptac_brca	full	518.995	0.877656	0.413451	0.510683	a,b										
+bcnb+herohe__b04	bcnb+herohe	b04	1004.1	0.886781	0.436712	0.546215	a,b										
+bcnb+herohe__full	bcnb+herohe	full	1833.18	0.869815	0.442535	0.552024	a,b										
+bcnb+camelyon16__b04	bcnb+camelyon16	b04	320.521	0.908444	0.399989	0.484816	a,b										
+bcnb+camelyon16__full	bcnb+camelyon16	full	761.926	0.904502	0.411678	0.506938	a,b										
+bcnb+camelyon17__b04	bcnb+camelyon17	b04	449.197	0.912474	0.406663	0.502693	a,b										
+bcnb+camelyon17__full	bcnb+camelyon17	full	760.168	0.900485	0.413719	0.5105	a,b										
+cptac_brca+herohe__b04	cptac_brca+herohe	b04	1565.36	0.845523	0.442575	0.5548	a,b										
+cptac_brca+herohe__full	cptac_brca+herohe	full	1709.09	0.849054	0.443951	0.553999	a,b										
+cptac_brca+camelyon16__b04	cptac_brca+camelyon16	b04	1206.12	0.870618	0.42454	0.524403	a,b										
+cptac_brca+camelyon16__full	cptac_brca+camelyon16	full	1105.99	0.879396	0.424649	0.524667	a,b										
+cptac_brca+camelyon17__b04	cptac_brca+camelyon17	b04	1127.38	0.873263	0.425973	0.529388	a,b										
+cptac_brca+camelyon17__full	cptac_brca+camelyon17	full	1236.09	0.87383	0.423779	0.524749	a,b										
+herohe+camelyon16__b04	herohe+camelyon16	b04	2324.13	0.845383	0.445234	0.558004	a,b										
+herohe+camelyon16__full	herohe+camelyon16	full	2198.88	0.877185	0.440603	0.551849	a,b										
+herohe+camelyon17__b04	herohe+camelyon17	b04	2537.69	0.844168	0.444411	0.55716	a,b										
+herohe+camelyon17__full	herohe+camelyon17	full	2071.07	0.875731	0.438817	0.549209	a,b										
+camelyon16+camelyon17__b04	camelyon16+camelyon17	b04	665.211	0.907734	0.403504	0.497701	a,b										
+camelyon16+camelyon17__full	camelyon16+camelyon17	full	842.776	0.903454	0.405469	0.499864	a,b										
+bcnb+cptac_brca+herohe__b04	bcnb+cptac_brca+herohe	b04	964.443	0.876551	0.435902	0.545987	a,b										
+bcnb+cptac_brca+herohe__full	bcnb+cptac_brca+herohe	full	1033.08	0.873543	0.43943	0.548058	a,b										
+bcnb+cptac_brca+camelyon16__b04	bcnb+cptac_brca+camelyon16	b04	716.64	0.886991	0.417584	0.512449	a,b										
+bcnb+cptac_brca+camelyon16__full	bcnb+cptac_brca+camelyon16	full	1186.35	0.878335	0.424453	0.52531	a,b										
+bcnb+cptac_brca+camelyon17__b04	bcnb+cptac_brca+camelyon17	b04	933.551	0.89158	0.424452	0.526542	a,b										
+bcnb+cptac_brca+camelyon17__full	bcnb+cptac_brca+camelyon17	full	948.336	0.879533	0.421008	0.521855	a,b										
+bcnb+herohe+camelyon16__b04	bcnb+herohe+camelyon16	b04	1109.92	0.897744	0.433465	0.542313	a,b										
+bcnb+herohe+camelyon16__full	bcnb+herohe+camelyon16	full	1592.05	0.884378	0.438874	0.548619	a,b										
+bcnb+herohe+camelyon17__b04	bcnb+herohe+camelyon17	b04	1405.16	0.891359	0.436205	0.544744	a,b										
+bcnb+herohe+camelyon17__full	bcnb+herohe+camelyon17	full	1848.88	0.886886	0.438148	0.547901	a,b										
+bcnb+camelyon16+camelyon17__b04	bcnb+camelyon16+camelyon17	b04	385.311	0.918347	0.404233	0.498881	a,b										
+bcnb+camelyon16+camelyon17__full	bcnb+camelyon16+camelyon17	full	852.898	0.903428	0.412678	0.510414	a,b										
+cptac_brca+herohe+camelyon16__b04	cptac_brca+herohe+camelyon16	b04	1545.15	0.859947	0.439702	0.549921	a,b										
+cptac_brca+herohe+camelyon16__full	cptac_brca+herohe+camelyon16	full	1691.24	0.866311	0.441033	0.551614	a,b										
+cptac_brca+herohe+camelyon17__b04	cptac_brca+herohe+camelyon17	b04	1752.25	0.864423	0.43987	0.550191	a,b										
+cptac_brca+herohe+camelyon17__full	cptac_brca+herohe+camelyon17	full	1662.82	0.870324	0.438817	0.549263	a,b										
+cptac_brca+camelyon16+camelyon17__b04	cptac_brca+camelyon16+camelyon17	b04	1052.5	0.872996	0.426675	0.528441	a,b										
+cptac_brca+camelyon16+camelyon17__full	cptac_brca+camelyon16+camelyon17	full	1183.89	0.880661	0.422245	0.523807	a,b										
+herohe+camelyon16+camelyon17__b04	herohe+camelyon16+camelyon17	b04	2164.59	0.851445	0.442313	0.554414	a,b										
+herohe+camelyon16+camelyon17__full	herohe+camelyon16+camelyon17	full	1496.42	0.891879	0.434754	0.544451	a,b										
+bcnb+cptac_brca+herohe+camelyon16__b04	bcnb+cptac_brca+herohe+camelyon16	b04	1309.27	0.880954	0.437087	0.545798	a,b										
+bcnb+cptac_brca+herohe+camelyon16__full	bcnb+cptac_brca+herohe+camelyon16	full	1311.17	0.881033	0.437333	0.546184	a,b										
+bcnb+cptac_brca+herohe+camelyon17__b04	bcnb+cptac_brca+herohe+camelyon17	b04	1459.62	0.882877	0.436949	0.547372	a,b										
+bcnb+cptac_brca+herohe+camelyon17__full	bcnb+cptac_brca+herohe+camelyon17	full	1689.92	0.877284	0.439186	0.548654	a,b										
+bcnb+cptac_brca+camelyon16+camelyon17__b04	bcnb+cptac_brca+camelyon16+camelyon17	b04	805.753	0.89359	0.420968	0.521991	a,b										
+bcnb+cptac_brca+camelyon16+camelyon17__full	bcnb+cptac_brca+camelyon16+camelyon17	full	945.238	0.892206	0.422202	0.522947	a,b										
+bcnb+herohe+camelyon16+camelyon17__b04	bcnb+herohe+camelyon16+camelyon17	b04	1330.37	0.890414	0.435037	0.545247	a,b										
+bcnb+herohe+camelyon16+camelyon17__full	bcnb+herohe+camelyon16+camelyon17	full	1370.44	0.89484	0.433528	0.543206	a,b										
+cptac_brca+herohe+camelyon16+camelyon17__b04	cptac_brca+herohe+camelyon16+camelyon17	b04	1517.21	0.863957	0.439332	0.548836	a,b										
+cptac_brca+herohe+camelyon16+camelyon17__full	cptac_brca+herohe+camelyon16+camelyon17	full	1578.54	0.883219	0.439318	0.549293	a,b										
+all5__b04	bcnb+cptac_brca+herohe+camelyon16+camelyon17	b04	1130.91	0.884494	0.435003	0.544898	a,b										
+all5__full	bcnb+cptac_brca+herohe+camelyon16+camelyon17	full	1403.01	0.885951	0.437027	0.54637	a,b										
+							c	T1	633	303	662	0.960884	0.94361	0.947254	0.959497	0.478673	1.04581
+							c	T2	363	225	385	0.861464	0.83145	0.846413	0.860254	0.619835	1.06061
+							c	T3	215	164	236	0.783098	0.749715	0.769474	0.788638	0.762791	1.09767
+							c	T4	2	4	4	0.606955	0.551411	0.659236	0.639293	2	2
+							c	T5	1380	803	1498	0.818547	0.79759	0.80172	0.815166	0.581884	1.08551
+							c	T6	385	230	408	0.831718	0.80319	0.823282	0.831351	0.597403	1.05974
+							c	T7	2	7	6	0.630716	0.594486	0.614505	0.632761	3.5	3
+							c	T8	138	54	125	0.866475	0.826369	0.824338	0.865775	0.391304	0.905797
+							c	T9	91	61	99	0.788359	0.751254	0.770821	0.783303	0.67033	1.08791
+							c	T10	104	82	90	0.74602	0.714983	0.73729	0.733905	0.788462	0.865385
+							c	T11	4	2	5	0.606719	0.570104	0.58776	0.605272	0.5	1.25

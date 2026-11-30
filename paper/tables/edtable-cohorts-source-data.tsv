@@ -1,0 +1,7 @@
+cohort	dir	use	patients	slides	tiles	centers	specimen
+TCGA-BRCA	tcga_brca	discovery	1062	1133	4074948	39	diagnostic FFPE sections
+BCNB	bcnb	replication	1055	1055	420688	1	core-needle biopsies
+CPTAC-BRCA	cptac_brca	replication	198	645	685785	15	
+HEROHE	herohe	codebook only	508	508	645068	1	
+CAMELYON16	camelyon16	codebook only	399	399	1456368	2	lymph node sections
+CAMELYON17	camelyon17	codebook only	100	500	1664288	5	lymph node sections

@@ -1,0 +1,44 @@
+run	name	group	kind	patients	strings	calls_trait	calls_phenome	heldout_calls	heldout_same_direction	heldout_lo	heldout_hi	heldout_p05	min_p
+T1	lobular (re-review)	tumor	binary	796	10787	643	444	1629	0.981584	0.973832	0.98707	0.783917	1.5387e-60
+T5_Basal	PAM50 Basal	tumor	binary	989	12533	632	395	1397	0.972083	0.962065	0.979512	0.759485	1.15727e-46
+lobular_vs_ductal	lobular vs ductal	pathology	binary	910	11906	611	397	1442	0.977809	0.968841	0.984237	0.762829	9.09046e-44
+T5_LumA	PAM50 LumA	tumor	binary	996	12639	891	563	2197	0.97269	0.965006	0.978724	0.787893	8.61732e-37
+PR_ihc	PR (IHC)	pathology	binary	987	12596	268	141	571	0.940455	0.917944	0.95708	0.632224	3.82822e-27
+ER_ihc	ER (IHC)	pathology	binary	987	12578	429	243	985	0.93401	0.916758	0.94789	0.626396	8.03378e-25
+T6	TP53	tumor	binary	973	12480	408	210	829	0.958987	0.943235	0.970504	0.688782	4.96669e-24
+T10	leukocytes high	tumor	binary	1026	12936	125	58	237	0.970464	0.940299	0.985621	0.683544	2.7195e-20
+age	age	demographics	continuous	1054	13161	21	14	48	1	0.925897	1	0.791667	5.25414e-20
+T8	CDH1	tumor	binary	963	12392	140	49	256	0.921875	0.882416	0.94886	0.511719	5.77591e-17
+postmenopausal	postmenopausal	demographics	binary	854	11233	15	7	37	0.945946	0.82295	0.985049	0.540541	1.25586e-14
+T9	HRD high	tumor	binary	976	12331	101	34	179	0.921788	0.87301	0.952842	0.536313	8.83168e-14
+pN_positive	pN+	stage	binary	1032	12944	4	1	14	0.857143	0.600581	0.959907	0.428571	3.04411e-13
+T5_LumB	PAM50 LumB	tumor	binary	968	12510	48	19	86	0.848837	0.758362	0.90948	0.302326	1.65624e-12
+pT2_plus	pT2-T4	stage	binary	1030	13023	38	7	50	0.92	0.811615	0.968451	0.4	4.39336e-12
+nodes_positive_he	positive nodes	stage	continuous	891	12206	2	1	6	0.833333	0.436491	0.969947	0.5	6.83053e-12
+mastectomy	mastectomy	treatment	binary	683	10107	11	3	28	0.821429	0.644082	0.921216	0.178571	2.53488e-09
+stage_ordinal	stage group	stage	continuous	1031	12917	5	1	8	0.875	0.529105	0.977583	0.375	5.11086e-09
+stage_III_IV	stage III-IV	stage	binary	1022	12797	5	3	10	0.8	0.490157	0.943319	0.3	8.69774e-09
+pT3_T4	pT3-T4	stage	binary	1025	12938	8	3	21	0.857143	0.653635	0.950191	0.333333	2.85027e-08
+T4	HER2	tumor	binary	1006	12693	2	1	6	0.666667	0.299988	0.903231	0	4.08773e-08
+T5_HER2E	PAM50 HER2E	tumor	binary	959	12297	6	1	15	0.733333	0.480491	0.891027	0.4	4.60231e-08
+T7	PIK3CA	tumor	binary	973	12509	4	1	8	0.875	0.529105	0.977583	0.125	9.44409e-08
+black_vs_white	Black vs White	demographics	binary	700	10298	4	0	24	0.75	0.551002	0.880008	0.125	1.21658e-07
+axillary_dissection	axillary dissection	treatment	binary	692	10356	3	0	9	0.666667	0.354197	0.879418	0	2.24003e-07
+pN2_N3	pN2-N3	stage	binary	1009	12668	1	0	3	0.333333	0.0614903	0.792345	0	1.28604e-06
+HER2_ihc	HER2 (IHC)	pathology	binary	669	8951	2	0	2	0.5	0.0945287	0.905471	0	2.06239e-06
+core_biopsy_dx	core biopsy dx	record	binary	720	10325	1	0	5	0.8	0.375528	0.963777	0	2.45427e-06
+dx_year	year of diagnosis	record	continuous	1052	13152	0	0	8	0.875	0.529105	0.977583	0	3.00545e-06
+DSS	DSS	outcome	survival	937	12259	0	0	0					4e-06
+PFI	PFI	outcome	survival	979	12620	0	0	0					5.99999e-06
+with_tumor	with tumor	outcome	binary	819	10993	0	0	1	0	0	0.793457	0	9.31547e-06
+OS	OS	outcome	survival	987	12666	0	0	0					1.8e-05
+pM1	pM1	stage	binary	532	7422	0	0	0					2.18838e-05
+prospective	prospective	record	binary	336	5605	0	0	3	0	0	0.561506	0	2.2452e-05
+hispanic	Hispanic	demographics	binary	449	7225	0	0	0					4.13776e-05
+margin_positive	margin +/close	pathology	binary	789	10193	0	0	0					6.10298e-05
+DFI	DFI	outcome	survival	826	10993	0	0	0					7.19999e-05
+other_malignancy	other cancer	pathology	binary	871	11785	0	0	0					7.76985e-05
+left_side	left vs right	control	binary	1043	13027	0	0	0					0.000150574
+radiation_adjuvant	adj. radiation	treatment	binary	123	1344	0	0	0					0.000158122
+asian_vs_white	Asian vs White	demographics	binary	508	7734	0	0	0					0.000245626
+pharma_adjuvant	adj. drugs	treatment	binary	75	514	0	0	1	0	0	0.793457	0	0.000506576

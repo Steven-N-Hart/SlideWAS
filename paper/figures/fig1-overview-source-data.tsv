@@ -1,0 +1,38 @@
+# Figure 1c: compute per method against the number of traits
+traits	scan_cpu_hours	coding_plus_scan_cpu_hours	exact_gpu_hours	abmil_gpu_hours	abmil_lean_gpu_hours	mean_pooling_cpu_hours	bag_means_plus_mean_pooling_cpu_hours	bag_means_plus_mean_pooling_lean_cpu_hours	exact_draws_needed
+1	0.00200625	2.85534	0.0106223	0.529658	0.0662072	0.0202797	0.0215242	0.0037794	441528
+10	0.0200625	2.8734	0.114079	5.29658	0.662072	0.202797	0.204042	0.0265941	4.41528e+06
+43	0.0862688	2.9396	0.634643	22.7753	2.84691	0.872029	0.873273	0.110248	1.89857e+07
+100	0.200625	3.05396	2.05477	52.9658	6.62072	2.02797	2.02922	0.254741	4.41528e+07
+1000	2.00625	4.85959	111.946	529.658	66.2072	20.2797	20.281	2.53621	4.41528e+08
+10000	20.0625	22.9159	10259.3	5296.58	662.072	202.797	202.799	25.3509	4.41528e+09
+17172	34.4514	37.3047	30124.3	9095.28	1136.91	348.244	348.245	43.5317	7.58193e+09
+
+# Figure 1b: storage
+scale	tiles	embedding_bytes	string_bytes
+One tile	1	3072	3
+TCGA-BRCA 4.07M tiles	4.07495e+06	1.25182e+10	1.22248e+07
+Archive, 25M slides 9.0 × 10^10 tiles	8.9915e+10	2.76219e+14	2.69745e+11
+
+# Figure 1a, bottom middle: share of string +voS by ER status (share in % of the patient's tiles)
+group	patients	carriers	percent_zero	median_share_carriers	mean_share_all
+ER-negative	228	93	59.2105	0.0674309	0.056241
+ER-positive	783	510	34.8659	0.172868	0.192435
+
+# Measured inputs of the cost model
+scan_cpu_s_per_trait	7.222506413999994
+scan_cpu_s_range	[0.061637972999960766, 25.956435267000018]
+abmil_gpu_s_per_fit	47.66918158531189
+abmil_fits_per_trait	40
+mean_cpu_s_per_fit	1.8251770749999991
+mean_fits_per_trait	40
+mean_bag_means_cpu_h_at_most	0.0012444282240337795
+exact_1e6_gpu_s_per_trait	38.24043560028076
+exact_tail_gpu_s_per_1e8	82.8014544248581
+tests_per_trait	11038.209302325582
+coding_wall_s	428.0
+coding_threads	24
+coding_cpu_h_at_most	2.8533333333333335
+lean_fits_per_trait	5
+break_even_traits_mean_pooling_40_fits	156.078
+break_even_traits_mean_pooling_lean	5394.36

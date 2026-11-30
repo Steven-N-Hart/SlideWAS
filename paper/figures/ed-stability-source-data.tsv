@@ -1,0 +1,12 @@
+# Supplementary Fig. 2: one row per task, medians over patients (x11_attention); a: A_rho_median, B_abmil_rho_median, B_slidewas_rho_median; b: A_top10_median
+task	trait	A_patients	A_rho_median	B_abmil_rho_median	B_slidewas_rho_median	A_top10_median
+T1	lobular	824	0.913313	0.881277	0.760217	0.786169
+T2	ER	1011	0.928906	0.88079	0.680707	0.719667
+T3	PR	1008	0.942909	0.836068	0.60133	0.772215
+T4	HER2	1032	0.666582	0.572948	0.378543	0.642754
+T6	TP53	989	0.907208	0.856766	0.685588	0.741556
+T7	PIK3CA	989	0.948372	0.880489	0.424953	0.748944
+T8	CDH1	989	0.866238	0.82414	0.586234	0.721875
+T9	HRD	1014	0.898452	0.785305	0.593871	0.721213
+T10	leukocytes high	1045	0.947569	0.8845	0.476013	0.743531
+T11	nodal status	1043	0.803783	0.687187	0.303424	0.432491

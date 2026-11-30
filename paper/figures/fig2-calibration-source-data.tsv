@@ -1,0 +1,412 @@
+# Figure 2a (left): strings by fraction of patients carrying them (share > 0)
+carrier_fraction_from	carrier_fraction_to	strings
+0.0183616	0.0230697	2181
+0.0230697	0.0287194	1944
+0.0287194	0.0362524	1690
+0.0362524	0.0447269	1366
+0.0447269	0.0560264	1209
+0.0560264	0.0701507	1089
+0.0701507	0.0880414	893
+0.0880414	0.109699	694
+0.109699	0.137006	593
+0.137006	0.170904	506
+0.170904	0.213277	409
+0.213277	0.266008	282
+0.266008	0.331921	182
+0.331921	0.413842	129
+0.413842	0.515537	72
+0.515537	0.643597	37
+0.643597	0.801789	9
+0.801789	1.00047	1
+
+# Figure 2a (right): the three strings
+percentile	string	carriers	zero_fraction	mean_share	max_share	skewness
+10	ACCr	22	0.979284	5.702e-06	0.000800641	10.3386
+50	AA03	44	0.958569	1.12101e-05	0.00127877	9.88501
+90	BgYG	165	0.844633	0.00156041	0.443888	19.4912
+
+# Figure 2b: null scans with any Bonferroni call (drawn: binary 'sum', continuous and survival 'both')
+kind	method	rule	scans	scans_any_call	share	lo	hi
+binary	spa	both	480	9	0.01875	0.00989506	0.035247
+binary	spa	sum	480	29	0.0604167	0.0423919	0.0854219
+binary	spa	rank	480	25	0.0520833	0.035524	0.0757554
+binary	norm	both	480	52	0.108333	0.083575	0.139311
+binary	norm	sum	480	219	0.45625	0.412214	0.500981
+binary	norm	rank	480	112	0.233333	0.197704	0.273197
+continuous	spa	both	400	1	0.0025	0.000441436	0.0140236
+continuous	spa	sum	400	13	0.0325	0.0190897	0.0548047
+continuous	spa	rank	400	15	0.0375	0.0228548	0.0609444
+continuous	norm	both	400	2	0.005	0.00137222	0.0180453
+continuous	norm	sum	400	42	0.105	0.0786233	0.138892
+continuous	norm	rank	400	21	0.0525	0.0345913	0.0789225
+survival	spa	both	400	2	0.005	0.00137222	0.0180453
+survival	spa	sum	400	9	0.0225	0.0118814	0.0422031
+survival	spa	rank	400	11	0.0275	0.0154235	0.048566
+survival	norm	both	400	27	0.0675	0.0468012	0.0964273
+survival	norm	sum	400	368	0.92	0.889245	0.942765
+survival	norm	rank	400	91	0.2275	0.189123	0.271062
+
+# Figure 2c: observed / expected count of null p below the threshold
+kind	method	stat	p_below	observed	expected	ratio
+binary	spa	sum	0.1	457144	477124	0.958124
+binary	spa	sum	0.01	43266	47712.4	0.906808
+binary	spa	sum	0.001	4112	4771.24	0.86183
+binary	spa	sum	0.0001	413	477.124	0.865603
+binary	spa	sum	1e-05	51	47.7124	1.0689
+binary	spa	sum	1e-06	9	4.77124	1.8863
+binary	spa	rank	0.1	455068	477124	0.953773
+binary	spa	rank	0.01	42432	47712.4	0.889329
+binary	spa	rank	0.001	4020	4771.24	0.842548
+binary	spa	rank	0.0001	400	477.124	0.838356
+binary	spa	rank	1e-05	48	47.7124	1.00603
+binary	spa	rank	1e-06	10	4.77124	2.09589
+binary	norm	sum	0.1	434203	477124	0.910042
+binary	norm	sum	0.01	60963	47712.4	1.27772
+binary	norm	sum	0.001	15208	4771.24	3.18743
+binary	norm	sum	0.0001	5524	477.124	11.5777
+binary	norm	sum	1e-05	2595	47.7124	54.3884
+binary	norm	sum	1e-06	1360	4.77124	285.041
+binary	norm	rank	0.1	466664	477124	0.978077
+binary	norm	rank	0.01	48043	47712.4	1.00693
+binary	norm	rank	0.001	6550	4771.24	1.37281
+binary	norm	rank	0.0001	1222	477.124	2.56118
+binary	norm	rank	1e-05	301	47.7124	6.30863
+binary	norm	rank	1e-06	74	4.77124	15.5096
+continuous	spa	sum	0.1	511009	514360	0.993485
+continuous	spa	sum	0.01	49391	51436	0.960242
+continuous	spa	sum	0.001	4548	5143.6	0.884206
+continuous	spa	sum	0.0001	436	514.36	0.847655
+continuous	spa	sum	1e-05	41	51.436	0.797107
+continuous	spa	sum	1e-06	2	5.1436	0.388833
+continuous	spa	rank	0.1	512623	514360	0.996623
+continuous	spa	rank	0.01	50573	51436	0.983222
+continuous	spa	rank	0.001	4889	5143.6	0.950502
+continuous	spa	rank	0.0001	516	514.36	1.00319
+continuous	spa	rank	1e-05	42	51.436	0.816549
+continuous	spa	rank	1e-06	3	5.1436	0.583249
+continuous	norm	sum	0.1	508271	514360	0.988162
+continuous	norm	sum	0.01	49679	51436	0.965841
+continuous	norm	sum	0.001	5338	5143.6	1.03779
+continuous	norm	sum	0.0001	697	514.36	1.35508
+continuous	norm	sum	1e-05	88	51.436	1.71086
+continuous	norm	sum	1e-06	16	5.1436	3.11066
+continuous	norm	rank	0.1	512175	514360	0.995752
+continuous	norm	rank	0.01	50184	51436	0.975659
+continuous	norm	rank	0.001	4940	5143.6	0.960417
+continuous	norm	rank	0.0001	528	514.36	1.02652
+continuous	norm	rank	1e-05	50	51.436	0.972082
+continuous	norm	rank	1e-06	5	5.1436	0.972082
+survival	spa	sum	0.1	471040	485380	0.970456
+survival	spa	sum	0.01	42520	48538	0.876015
+survival	spa	sum	0.001	3824	4853.8	0.787836
+survival	spa	sum	0.0001	288	485.38	0.59335
+survival	spa	sum	1e-05	23	48.538	0.473856
+survival	spa	sum	1e-06	2	4.8538	0.412048
+survival	spa	rank	0.1	491275	485380	1.01215
+survival	spa	rank	0.01	46092	48538	0.949606
+survival	spa	rank	0.001	4116	4853.8	0.847995
+survival	spa	rank	0.0001	344	485.38	0.708723
+survival	spa	rank	1e-05	27	48.538	0.556265
+survival	spa	rank	1e-06	4	4.8538	0.824097
+survival	norm	sum	0.1	435074	485380	0.896357
+survival	norm	sum	0.01	78691	48538	1.62122
+survival	norm	sum	0.001	21124	4853.8	4.35205
+survival	norm	sum	0.0001	7010	485.38	14.4423
+survival	norm	sum	1e-05	2772	48.538	57.1099
+survival	norm	sum	1e-06	1237	4.8538	254.852
+survival	norm	rank	0.1	478148	485380	0.9851
+survival	norm	rank	0.01	48247	48538	0.994005
+survival	norm	rank	0.001	6429	4853.8	1.32453
+survival	norm	rank	0.0001	1062	485.38	2.18798
+survival	norm	rank	1e-05	207	48.538	4.2647
+survival	norm	rank	1e-06	58	4.8538	11.9494
+
+# Figure 2d: strings checked exactly near the phenome-wide line (4e9 permutations); drawn: measured
+run	kind	stat	idx	carriers	p_spa	p_exact	draws_beyond	measured	source	ratio
+ER_ihc	binary	sum	2568	63	3.27064e-08	4e-08	79	False	x13_line	0.81766
+ER_ihc	binary	sum	2864	88	9.96753e-08	9.8e-08	195	True	x13_line	1.0171
+ER_ihc	binary	sum	4044	129	2.37225e-07	2.345e-07	468	True	x13_line	1.01162
+ER_ihc	binary	sum	4803	259	2.87932e-07	2.695e-07	538	True	x13_line	1.06839
+ER_ihc	binary	sum	5314	40	7.78852e-08	7.65e-08	152	True	x13_line	1.01811
+ER_ihc	binary	sum	5327	26	1.32021e-07	1.235e-07	246	True	x13_line	1.06899
+ER_ihc	binary	sum	5791	94	1.04154e-07	1.06e-07	211	True	x13_line	0.982587
+ER_ihc	binary	sum	6881	44	1.48088e-07	1.525e-07	304	True	x13_line	0.971071
+ER_ihc	binary	sum	6882	43	7.24299e-08	7.8e-08	155	True	x13_line	0.928588
+ER_ihc	binary	sum	8190	170	2.63821e-07	2.575e-07	514	True	x13_line	1.02455
+ER_ihc	binary	sum	9048	83	1.57543e-07	1.445e-07	288	True	x13_line	1.09026
+ER_ihc	binary	sum	9064	196	7.16729e-08	7.2e-08	143	True	x13_line	0.995457
+ER_ihc	binary	sum	10370	44	8.8252e-08	8.25e-08	164	True	x13_line	1.06972
+ER_ihc	binary	sum	10420	306	1.15541e-07	1.24e-07	247	True	x13_line	0.931782
+ER_ihc	binary	sum	11248	141	2.01277e-07	1.975e-07	394	True	x13_line	1.01912
+ER_ihc	binary	sum	11983	159	5.79582e-08	6.15e-08	122	True	x13_line	0.942409
+ER_ihc	binary	sum	12030	35	5.82465e-08	6.1e-08	121	True	x13_line	0.95486
+ER_ihc	binary	sum	12563	187	5.84107e-08	5.2e-08	103	True	x13_line	1.12328
+ER_ihc	binary	sum	12578	169	1.10823e-07	1.065e-07	212	True	x13_line	1.0406
+ER_ihc	binary	sum	12824	65	2.20326e-07	1.89e-07	377	True	x13_line	1.16574
+T1	binary	sum	1249	49	7.42253e-08	7.6e-08	151	True	x13_line	0.976648
+T1	binary	sum	1283	90	2.73162e-07	2.68e-07	535	True	x13_line	1.01926
+T1	binary	sum	2394	258	1.51936e-07	1.495e-07	298	True	x13_line	1.01629
+T1	binary	sum	3111	97	1.97758e-07	1.82e-07	363	True	x13_line	1.08658
+T1	binary	sum	4379	67	2.29724e-07	2.235e-07	446	True	x13_line	1.02785
+T1	binary	sum	4547	71	4.49663e-08	5.05e-08	100	True	x13_line	0.890421
+T1	binary	sum	5071	176	2.42644e-07	2.48e-07	495	True	x13_line	0.978404
+T1	binary	sum	5315	91	7.35906e-08	7.65e-08	152	True	x13_line	0.961968
+T1	binary	sum	5637	111	4.67647e-08	4.5e-08	89	False	x13_line	1.03921
+T1	binary	sum	5806	113	1.0313e-07	9.6e-08	191	True	x13_line	1.07427
+T1	binary	sum	6510	27	5.63244e-08	5.55e-08	110	True	x13_line	1.01485
+T1	binary	sum	6835	114	1.44896e-07	1.52e-07	303	True	x13_line	0.953265
+T1	binary	sum	8094	131	2.60909e-07	2.61e-07	521	True	x13_line	0.999653
+T1	binary	sum	9768	76	4.67004e-08	4.35e-08	86	False	x13_line	1.07357
+T1	binary	sum	10419	105	6.88425e-08	7.85e-08	156	True	x13_line	0.876974
+T1	binary	sum	12028	144	1.64498e-07	1.57e-07	313	True	x13_line	1.04776
+T1	binary	sum	12778	238	1.89827e-07	1.84e-07	367	True	x13_line	1.03167
+T1	binary	sum	12829	51	2.02342e-07	2.165e-07	432	True	x13_line	0.934604
+T1	binary	sum	12960	31	8.93608e-08	8.65e-08	172	True	x13_line	1.03307
+T1	binary	sum	13283	80	1.25784e-07	1.38e-07	275	True	x13_line	0.911481
+T10	binary	sum	1688	124	4.23278e-08	3.8e-08	75	False	x13_line	1.11389
+T10	binary	sum	1705	33	9.80721e-08	9.05e-08	180	True	x13_line	1.08367
+T10	binary	sum	2854	74	1.11836e-07	1.025e-07	204	True	x13_line	1.09108
+T10	binary	sum	2860	89	5.07512e-08	4.4e-08	87	False	x13_line	1.15344
+T10	binary	sum	2867	44	2.44634e-07	2.48e-07	495	True	x13_line	0.986429
+T10	binary	sum	2868	50	2.44073e-07	2.39e-07	477	True	x13_line	1.02122
+T10	binary	sum	2869	309	4.66434e-08	5.15e-08	102	True	x13_line	0.905698
+T10	binary	sum	4045	342	1.10467e-07	1.25e-07	249	True	x13_line	0.883736
+T10	binary	sum	4588	234	5.33334e-08	5.8e-08	115	True	x13_line	0.919542
+T10	binary	sum	4779	421	3.39741e-08	4.35e-08	86	False	x13_line	0.781014
+T10	binary	sum	5145	115	1.42404e-07	1.355e-07	270	True	x13_line	1.05095
+T10	binary	sum	5816	77	2.24256e-07	2.16e-07	431	True	x13_line	1.03822
+T10	binary	sum	6622	396	1.53219e-07	1.505e-07	300	True	x13_line	1.01807
+T10	binary	sum	6892	329	1.35857e-07	1.29e-07	257	True	x13_line	1.05316
+T10	binary	sum	7948	56	8.26882e-08	8.25e-08	164	True	x13_line	1.00228
+T10	binary	sum	7963	212	1.63154e-07	1.55e-07	309	True	x13_line	1.0526
+T10	binary	sum	7965	95	1.80764e-07	1.785e-07	356	True	x13_line	1.01268
+T10	binary	sum	7971	322	1.21547e-07	1.275e-07	254	True	x13_line	0.953308
+T10	binary	sum	8687	450	2.58924e-07	2.5e-07	499	True	x13_line	1.0357
+T10	binary	sum	12006	70	1.44829e-07	1.36e-07	271	True	x13_line	1.06492
+T5_HER2E	binary	sum	1696	40	2.26093e-07	2.32e-07	463	True	x13_line	0.974538
+T5_HER2E	binary	sum	1704	352	4.60231e-08	3.95e-08	78	False	x13_line	1.16514
+T5_LumB	binary	sum	415	35	5.37563e-08	5.75e-08	114	True	x13_line	0.934892
+T5_LumB	binary	sum	429	313	7.84182e-08	7.6e-08	151	True	x13_line	1.03182
+T5_LumB	binary	sum	941	137	3.75231e-08	3.85e-08	76	False	x13_line	0.974627
+T5_LumB	binary	sum	10021	61	1.57165e-07	1.45e-07	289	True	x13_line	1.0839
+T5_LumB	binary	sum	11847	177	1.41581e-07	1.34e-07	267	True	x13_line	1.05657
+T5_LumB	binary	sum	12351	26	3.70926e-08	4.25e-08	84	False	x13_line	0.872767
+T5_LumB	binary	sum	12415	94	6.01154e-08	6.7e-08	133	True	x13_line	0.897244
+T5_LumB	binary	sum	13014	283	2.07871e-07	2.08e-07	415	True	x13_line	0.999377
+T6	binary	sum	2149	26	4.63601e-08	4.8e-08	95	False	x13_line	0.965836
+T6	binary	sum	2865	149	9.25466e-08	9.2e-08	183	True	x13_line	1.00594
+T6	binary	sum	3125	218	5.31358e-08	6.05e-08	120	True	x13_line	0.878277
+T6	binary	sum	4654	67	1.98155e-07	2.13e-07	425	True	x13_line	0.930304
+T6	binary	sum	4726	123	2.15214e-07	2.295e-07	458	True	x13_line	0.93775
+T6	binary	sum	5315	100	2.18062e-07	2.105e-07	420	True	x13_line	1.03593
+T6	binary	sum	5635	34	2.91915e-07	3.01e-07	601	True	x13_line	0.969816
+T6	binary	sum	5815	21	2.04317e-07	2.11e-07	421	True	x13_line	0.968326
+T6	binary	sum	5816	73	8.15773e-08	8.35e-08	166	True	x13_line	0.976973
+T6	binary	sum	7771	75	2.00913e-07	2.12e-07	423	True	x13_line	0.947701
+T6	binary	sum	9070	243	1.2356e-07	1.305e-07	260	True	x13_line	0.946819
+T6	binary	sum	10304	89	8.01413e-08	8.3e-08	165	True	x13_line	0.965558
+T6	binary	sum	10315	39	2.80712e-07	2.805e-07	560	True	x13_line	1.00076
+T6	binary	sum	10358	34	1.23709e-07	1.31e-07	261	True	x13_line	0.944346
+T6	binary	sum	10397	114	9.9653e-08	1.015e-07	202	True	x13_line	0.981803
+T6	binary	sum	12591	214	1.39688e-07	1.47e-07	293	True	x13_line	0.950255
+T6	binary	sum	12901	450	9.21675e-08	8.85e-08	176	True	x13_line	1.04144
+T6	binary	sum	12911	245	1.94063e-07	1.77e-07	353	True	x13_line	1.0964
+T6	binary	sum	12965	100	3.36632e-08	4.25e-08	84	False	x13_line	0.792075
+T6	binary	sum	13012	133	1.63857e-07	1.735e-07	346	True	x13_line	0.944419
+T8	binary	sum	942	52	2.04092e-07	1.95e-07	389	True	x13_line	1.04662
+T8	binary	sum	949	117	1.52619e-07	1.39e-07	277	True	x13_line	1.09798
+T8	binary	sum	961	100	1.64884e-07	1.705e-07	340	True	x13_line	0.967063
+T8	binary	sum	1232	30	3.44769e-08	3.95e-08	78	False	x13_line	0.872832
+T8	binary	sum	1260	78	6.35526e-08	7.05e-08	140	True	x13_line	0.901455
+T8	binary	sum	1272	24	4.25616e-08	4.45e-08	88	False	x13_line	0.95644
+T8	binary	sum	3114	427	2.65675e-07	2.725e-07	544	True	x13_line	0.974954
+T8	binary	sum	3125	216	2.27993e-07	2.405e-07	480	True	x13_line	0.947997
+T8	binary	sum	5766	478	1.01704e-07	9.75e-08	194	True	x13_line	1.04312
+T8	binary	sum	5897	172	5.68675e-08	5.75e-08	114	True	x13_line	0.988999
+T8	binary	sum	6821	33	4.65772e-08	4.3e-08	85	False	x13_line	1.08319
+T8	binary	sum	9032	43	1.33791e-07	1.44e-07	287	True	x13_line	0.929103
+T8	binary	sum	10352	228	4.16246e-08	4.7e-08	93	False	x13_line	0.88563
+T8	binary	sum	10459	218	1.44342e-07	1.52e-07	303	True	x13_line	0.949618
+T8	binary	sum	12345	251	1.6552e-07	1.62e-07	323	True	x13_line	1.02173
+T8	binary	sum	12628	151	2.45156e-07	2.36e-07	471	True	x13_line	1.03879
+T8	binary	sum	12797	75	7.02741e-08	6.3e-08	125	True	x13_line	1.11546
+T8	binary	sum	12806	194	3.66124e-08	3.85e-08	76	False	x13_line	0.950971
+T8	binary	sum	12976	51	1.09962e-07	1.04e-07	207	True	x13_line	1.05733
+T8	binary	sum	13014	273	1.82845e-07	1.865e-07	372	True	x13_line	0.980403
+axillary_dissection	binary	sum	312	91	2.24003e-07	2.18e-07	435	True	x13_line	1.02754
+lobular_vs_ductal	binary	sum	440	75	2.30473e-07	2.325e-07	464	True	x13_line	0.991283
+lobular_vs_ductal	binary	sum	2571	65	1.84826e-07	2.03e-07	405	True	x13_line	0.910474
+lobular_vs_ductal	binary	sum	3962	107	7.75578e-08	7.05e-08	140	True	x13_line	1.10011
+lobular_vs_ductal	binary	sum	4388	146	1.09691e-07	9.5e-08	189	True	x13_line	1.15465
+lobular_vs_ductal	binary	sum	5694	116	5.24136e-08	5.3e-08	105	True	x13_line	0.988936
+lobular_vs_ductal	binary	sum	6083	22	1.88694e-07	1.885e-07	376	True	x13_line	1.00103
+lobular_vs_ductal	binary	sum	6190	244	3.73808e-08	4.4e-08	87	False	x13_line	0.849563
+lobular_vs_ductal	binary	sum	6822	57	2.64793e-07	2.705e-07	540	True	x13_line	0.978902
+lobular_vs_ductal	binary	sum	7154	25	7.69479e-08	7.4e-08	147	True	x13_line	1.03984
+lobular_vs_ductal	binary	sum	7172	42	1.73953e-07	1.775e-07	354	True	x13_line	0.980018
+lobular_vs_ductal	binary	sum	7521	83	2.46652e-07	2.62e-07	523	True	x13_line	0.941421
+lobular_vs_ductal	binary	sum	9067	93	5.11228e-08	4.7e-08	93	False	x13_line	1.08772
+lobular_vs_ductal	binary	sum	9770	146	3.96821e-08	4.05e-08	80	False	x13_line	0.979805
+lobular_vs_ductal	binary	sum	10389	135	8.5598e-08	7.75e-08	154	True	x13_line	1.10449
+lobular_vs_ductal	binary	sum	12143	144	8.18162e-08	8.6e-08	171	True	x13_line	0.951351
+lobular_vs_ductal	binary	sum	12526	182	2.85068e-07	3.065e-07	612	True	x13_line	0.930075
+lobular_vs_ductal	binary	sum	12661	77	1.65502e-07	1.63e-07	325	True	x13_line	1.01535
+lobular_vs_ductal	binary	sum	12677	85	8.08637e-08	6.85e-08	136	True	x13_line	1.18049
+lobular_vs_ductal	binary	sum	12801	41	3.462e-08	3.3e-08	65	False	x13_line	1.04909
+lobular_vs_ductal	binary	sum	12829	52	2.58769e-07	2.675e-07	534	True	x13_line	0.967361
+nodes_positive_he	continuous	rank	1234	445	2.75528e-07	2.305e-07	460	True	x13_line	1.19535
+nodes_positive_he	continuous	rank	8257	172	4.13735e-08	3.3e-08	65	False	x13_line	1.25374
+pT2_plus	binary	sum	937	54	1.10996e-07	1.22e-07	243	True	x13_line	0.909806
+pT2_plus	binary	sum	3541	133	2.37509e-07	2.28e-07	455	True	x13_line	1.04171
+pT2_plus	binary	sum	5216	169	5.54315e-08	5.35e-08	106	True	x13_line	1.0361
+pT2_plus	binary	sum	5319	226	1.7249e-07	1.61e-07	321	True	x13_line	1.07137
+pT2_plus	binary	sum	5328	98	1.98436e-07	1.93e-07	385	True	x13_line	1.02816
+pT2_plus	binary	sum	5381	126	2.00491e-07	2.11e-07	421	True	x13_line	0.950192
+pT2_plus	binary	sum	8287	135	1.86071e-07	2.005e-07	400	True	x13_line	0.928034
+pT2_plus	binary	sum	10380	71	9.04295e-08	1.015e-07	202	True	x13_line	0.890931
+postmenopausal	binary	sum	2952	50	1.15581e-07	1.105e-07	220	True	x13_line	1.04598
+postmenopausal	binary	sum	6669	367	2.46471e-07	2.515e-07	502	True	x13_line	0.980003
+postmenopausal	binary	sum	10419	93	1.01563e-07	1.02e-07	203	True	x13_line	0.995714
+stage_ordinal	continuous	rank	953	100	5.80955e-08	4.45e-08	88	False	x13_line	1.30552
+stage_ordinal	continuous	rank	1179	86	2.77218e-07	2.24e-07	447	True	x13_line	1.23758
+stage_ordinal	continuous	rank	2763	584	2.48489e-07	2.01e-07	401	True	x13_line	1.23626
+stage_ordinal	continuous	rank	3334	363	6.84677e-08	5.5e-08	109	True	x13_line	1.24487
+stage_ordinal	continuous	rank	3411	476	9.03188e-08	6.1e-08	121	True	x13_line	1.48064
+stage_ordinal	continuous	rank	6056	90	1.09883e-07	8.2e-08	163	True	x13_line	1.34003
+stage_ordinal	continuous	rank	6065	72	1.53853e-07	1.28e-07	255	True	x13_line	1.20198
+stage_ordinal	continuous	rank	6075	78	4.86083e-08	3.95e-08	78	False	x13_line	1.23059
+stage_ordinal	continuous	rank	6076	145	7.9585e-08	6.5e-08	129	True	x13_line	1.22438
+stage_ordinal	continuous	rank	6823	105	2.52782e-07	2.14e-07	427	True	x13_line	1.18122
+stage_ordinal	continuous	rank	8257	183	1.60772e-07	1.41e-07	281	True	x13_line	1.14023
+stage_ordinal	continuous	rank	13070	540	2.85685e-07	2.295e-07	458	True	x13_line	1.24482
+PR_ihc	binary	sum	2367	56	1.84396e-07	2e-07	399	True	x13_line	0.921979
+PR_ihc	binary	sum	2397	122	3.96487e-08	3.45e-08	68	False	x13_line	1.14924
+PR_ihc	binary	sum	4040	62	2.8358e-07	2.915e-07	582	True	x13_line	0.972829
+PR_ihc	binary	sum	4567	22	2.01279e-07	2.105e-07	420	True	x13_line	0.956194
+PR_ihc	binary	sum	5308	71	9.79113e-08	9.65e-08	192	True	x13_line	1.01463
+PR_ihc	binary	sum	6593	59	2.79256e-07	2.935e-07	586	True	x13_line	0.951468
+PR_ihc	binary	sum	6866	110	8.97754e-08	8.45e-08	168	True	x13_line	1.06243
+PR_ihc	binary	sum	7551	269	2.45756e-07	2.355e-07	470	True	x13_line	1.04355
+PR_ihc	binary	sum	7558	139	1.37361e-07	1.35e-07	269	True	x13_line	1.01749
+PR_ihc	binary	sum	10294	21	2.44619e-07	2.565e-07	512	True	x13_line	0.953679
+PR_ihc	binary	sum	10333	45	1.84357e-07	1.84e-07	367	True	x13_line	1.00194
+PR_ihc	binary	sum	10346	25	4.56292e-08	4.35e-08	86	False	x13_line	1.04895
+PR_ihc	binary	sum	10495	26	2.86136e-07	2.95e-07	589	True	x13_line	0.969953
+PR_ihc	binary	sum	10508	43	9.59606e-08	9.45e-08	188	True	x13_line	1.01546
+PR_ihc	binary	sum	11901	24	3.89187e-08	3.5e-08	69	False	x13_line	1.11196
+PR_ihc	binary	sum	12214	135	2.22785e-07	2.31e-07	461	True	x13_line	0.964439
+PR_ihc	binary	sum	12226	101	1.64103e-07	1.72e-07	343	True	x13_line	0.954084
+PR_ihc	binary	sum	12561	41	2.76241e-07	2.655e-07	530	True	x13_line	1.04046
+PR_ihc	binary	sum	12588	92	1.5771e-07	1.615e-07	322	True	x13_line	0.976534
+PR_ihc	binary	sum	12897	587	3.71017e-08	3.55e-08	70	False	x13_line	1.04512
+T4	binary	sum	9748	35	4.08773e-08	3.95e-08	78	False	x13_line	1.03487
+T5_Basal	binary	sum	2162	45	3.85623e-08	3.95e-08	78	False	x13_line	0.97626
+T5_Basal	binary	sum	2176	33	2.67788e-07	2.665e-07	532	True	x13_line	1.00483
+T5_Basal	binary	sum	2367	56	7.99497e-08	8.9e-08	177	True	x13_line	0.898311
+T5_Basal	binary	sum	2422	23	3.45317e-08	3.3e-08	65	False	x13_line	1.04642
+T5_Basal	binary	sum	4607	335	2.80163e-07	2.75e-07	549	True	x13_line	1.01877
+T5_Basal	binary	sum	4677	72	2.71146e-07	2.695e-07	538	True	x13_line	1.00611
+T5_Basal	binary	sum	5614	31	1.52563e-07	1.41e-07	281	True	x13_line	1.082
+T5_Basal	binary	sum	6068	119	6.32648e-08	7.05e-08	140	True	x13_line	0.897374
+T5_Basal	binary	sum	6602	181	1.79478e-07	1.71e-07	341	True	x13_line	1.04958
+T5_Basal	binary	sum	7769	188	3.55314e-08	2.4e-08	47	False	x13_line	1.48048
+T5_Basal	binary	sum	8183	189	3.60148e-08	3.3e-08	65	False	x13_line	1.09136
+T5_Basal	binary	sum	8339	565	2.23254e-07	2.32e-07	463	True	x13_line	0.962303
+T5_Basal	binary	sum	10410	119	9.98431e-08	1.045e-07	208	True	x13_line	0.955436
+T5_Basal	binary	sum	10419	114	1.84019e-07	1.875e-07	374	True	x13_line	0.981432
+T5_Basal	binary	sum	11145	289	2.48456e-07	2.43e-07	485	True	x13_line	1.02245
+T5_Basal	binary	sum	11167	130	9.49345e-08	9.6e-08	191	True	x13_line	0.988901
+T5_Basal	binary	sum	11270	72	1.92987e-07	1.955e-07	390	True	x13_line	0.987143
+T5_Basal	binary	sum	12630	53	9.14521e-08	8.3e-08	165	True	x13_line	1.10183
+T5_Basal	binary	sum	13004	89	7.16652e-08	6.95e-08	138	True	x13_line	1.03115
+T5_Basal	binary	sum	13157	132	3.47149e-08	3.7e-08	73	False	x13_line	0.938242
+T5_LumA	binary	sum	601	128	1.03239e-07	9.65e-08	192	True	x13_line	1.06983
+T5_LumA	binary	sum	936	63	2.68679e-07	2.865e-07	572	True	x13_line	0.937799
+T5_LumA	binary	sum	954	25	1.04183e-07	1.245e-07	248	True	x13_line	0.836811
+T5_LumA	binary	sum	1338	135	7.42497e-08	7.2e-08	143	True	x13_line	1.03125
+T5_LumA	binary	sum	1705	31	2.46763e-07	2.58e-07	515	True	x13_line	0.956447
+T5_LumA	binary	sum	2154	58	4.11948e-08	4.6e-08	91	False	x13_line	0.89554
+T5_LumA	binary	sum	2853	21	8.41062e-08	8.2e-08	163	True	x13_line	1.02569
+T5_LumA	binary	sum	3510	136	4.71382e-08	3.7e-08	73	False	x13_line	1.27401
+T5_LumA	binary	sum	4581	102	3.76844e-08	3.35e-08	66	False	x13_line	1.12491
+T5_LumA	binary	sum	4659	46	5.38237e-08	5.4e-08	107	True	x13_line	0.996735
+T5_LumA	binary	sum	5250	255	1.44256e-07	1.47e-07	293	True	x13_line	0.981336
+T5_LumA	binary	sum	5255	99	1.66725e-07	1.855e-07	370	True	x13_line	0.898786
+T5_LumA	binary	sum	5754	93	7.77291e-08	7.85e-08	156	True	x13_line	0.99018
+T5_LumA	binary	sum	6901	405	1.55843e-07	1.555e-07	310	True	x13_line	1.0022
+T5_LumA	binary	sum	8004	275	1.80106e-07	1.65e-07	329	True	x13_line	1.09155
+T5_LumA	binary	sum	9966	42	1.35466e-07	1.365e-07	272	True	x13_line	0.992424
+T5_LumA	binary	sum	10343	21	1.8387e-07	1.74e-07	347	True	x13_line	1.05672
+T5_LumA	binary	sum	11269	61	1.92707e-07	2.085e-07	416	True	x13_line	0.924254
+T5_LumA	binary	sum	12603	33	4.11981e-08	4.05e-08	80	False	x13_line	1.01724
+T5_LumA	binary	sum	12979	60	1.60475e-07	1.69e-07	337	True	x13_line	0.949559
+T7	binary	sum	343	274	9.44409e-08	8.8e-08	175	True	x13_line	1.07319
+T9	binary	sum	1357	304	1.40697e-07	1.375e-07	274	True	x13_line	1.02325
+T9	binary	sum	2883	118	3.35407e-08	4.05e-08	80	False	x13_line	0.828165
+T9	binary	sum	4070	163	3.96573e-08	3.9e-08	77	False	x13_line	1.01685
+T9	binary	sum	4087	177	9.38208e-08	8.45e-08	168	True	x13_line	1.11031
+T9	binary	sum	4559	39	2.11184e-07	2.055e-07	410	True	x13_line	1.02766
+T9	binary	sum	5310	27	1.44977e-07	1.33e-07	265	True	x13_line	1.09005
+T9	binary	sum	5325	25	1.95128e-07	1.845e-07	368	True	x13_line	1.0576
+T9	binary	sum	6869	25	4.06729e-08	4.7e-08	93	False	x13_line	0.86538
+T9	binary	sum	9090	65	2.85052e-07	3.025e-07	604	True	x13_line	0.942319
+T9	binary	sum	10373	60	2.51235e-07	2.47e-07	493	True	x13_line	1.01715
+T9	binary	sum	10378	74	1.22638e-07	1.335e-07	266	True	x13_line	0.91864
+T9	binary	sum	10381	155	2.0695e-07	2.085e-07	416	True	x13_line	0.992568
+T9	binary	sum	10420	307	5.66488e-08	5.85e-08	116	True	x13_line	0.968356
+T9	binary	sum	10430	215	2.69173e-07	2.81e-07	561	True	x13_line	0.957911
+T9	binary	sum	11230	368	1.30416e-07	1.35e-07	269	True	x13_line	0.966042
+T9	binary	sum	11492	95	2.39209e-07	2.265e-07	452	True	x13_line	1.05611
+T9	binary	sum	12943	170	4.58659e-08	5.2e-08	103	True	x13_line	0.882036
+T9	binary	sum	12957	109	8.67101e-08	8.15e-08	162	True	x13_line	1.06393
+T9	binary	sum	13000	179	2.07037e-07	2.11e-07	421	True	x13_line	0.981218
+T9	binary	sum	13014	281	5.75433e-08	5.6e-08	111	True	x13_line	1.02756
+age	continuous	rank	651	628	5.58656e-08	4.65e-08	92	False	x13_line	1.20141
+age	continuous	rank	3199	294	2.7614e-07	2.15e-07	429	True	x13_line	1.28437
+age	continuous	rank	6828	146	1.43207e-07	1.105e-07	220	True	x13_line	1.29599
+age	continuous	rank	7925	223	9.97408e-08	8.5e-08	169	True	x13_line	1.17342
+age	continuous	rank	8431	204	1.03306e-07	7.35e-08	146	True	x13_line	1.40553
+age	continuous	rank	11987	38	2.03395e-07	1.265e-07	252	True	x13_line	1.60786
+black_vs_white	binary	sum	3114	374	1.21658e-07	1.315e-07	262	True	x13_line	0.925158
+dx_year	continuous	rank	153	428	5.71688e-08	4.2e-08	83	False	x13_line	1.36116
+dx_year	continuous	rank	487	632	2.27621e-07	1.85e-07	369	True	x13_line	1.23038
+dx_year	continuous	rank	4366	135	1.34274e-07	9.45e-08	188	True	x13_line	1.42089
+dx_year	continuous	rank	6723	210	1.63174e-07	1.19e-07	237	True	x13_line	1.37121
+dx_year	continuous	rank	7972	89	5.65957e-08	4.05e-08	80	False	x13_line	1.39743
+mastectomy	binary	sum	7001	83	2.31736e-07	2.205e-07	440	True	x13_line	1.05096
+mastectomy	binary	sum	9945	220	2.13558e-07	2.105e-07	420	True	x13_line	1.01453
+mastectomy	binary	sum	10524	147	7.33363e-08	8.15e-08	162	True	x13_line	0.899832
+pN_positive	binary	sum	8267	78	2.85712e-07	2.82e-07	563	True	x13_line	1.01316
+pN_positive	binary	sum	8271	100	2.41217e-07	2.685e-07	536	True	x13_line	0.898387
+pT3_T4	binary	sum	941	154	1.04536e-07	1.035e-07	206	True	x13_line	1.01001
+pT3_T4	binary	sum	6068	134	3.44619e-08	3.55e-08	70	False	x13_line	0.970759
+stage_III_IV	binary	sum	6833	525	5.89882e-08	6.3e-08	125	True	x13_line	0.93632
+stage_ordinal	continuous	sum	1179	86	1.58716e-07	1.575e-07	314	True	x23_line_continuous	1.00772
+stage_ordinal	continuous	sum	3334	363	2.07998e-06	1.872e-06	3743	True	x23_line_continuous	1.1111
+stage_ordinal	continuous	sum	3336	611	2.26688e-06	1.915e-06	3829	True	x23_line_continuous	1.18375
+stage_ordinal	continuous	sum	3412	186	7.47017e-07	5.87e-07	1173	True	x23_line_continuous	1.2726
+stage_ordinal	continuous	sum	6833	530	1.66255e-07	1.48e-07	295	True	x23_line_continuous	1.12334
+stage_ordinal	continuous	sum	8259	736	5.11086e-09	1.5e-09	2	False	x23_line_continuous	3.40724
+stage_ordinal	continuous	sum	8306	122	1.45931e-06	1.151e-06	2301	True	x23_line_continuous	1.26786
+stage_ordinal	continuous	sum	8365	292	2.02255e-06	1.7965e-06	3592	True	x23_line_continuous	1.12583
+stage_ordinal	continuous	sum	9354	270	4.6056e-07	3.22e-07	643	True	x23_line_continuous	1.43031
+nodes_positive_he	continuous	sum	6833	478	1.8706e-06	1.4315e-06	2862	True	x23_line_continuous	1.30674
+nodes_positive_he	continuous	sum	10261	127	4.51045e-07	4.26e-07	851	True	x23_line_continuous	1.05879
+age	continuous	sum	213	648	2.13033e-06	1.819e-06	3637	True	x23_line_continuous	1.17116
+age	continuous	sum	2456	40	1.26246e-06	1.064e-06	2127	True	x23_line_continuous	1.18652
+age	continuous	sum	3339	46	2.57707e-07	2.225e-07	444	True	x23_line_continuous	1.15823
+age	continuous	sum	3344	108	1.77573e-06	1.5635e-06	3126	True	x23_line_continuous	1.13574
+age	continuous	sum	5729	230	3.05228e-08	2.3e-08	45	False	x23_line_continuous	1.32708
+age	continuous	sum	6669	448	6.36196e-09	6e-09	11	False	x23_line_continuous	1.06033
+age	continuous	sum	6690	149	8.12924e-07	6.655e-07	1330	True	x23_line_continuous	1.22152
+age	continuous	sum	6828	146	6.32109e-07	4.4e-07	879	True	x23_line_continuous	1.43661
+age	continuous	sum	6833	542	2.03993e-08	1.65e-08	32	False	x23_line_continuous	1.23632
+age	continuous	sum	7660	54	2.22811e-06	1.5655e-06	3130	True	x23_line_continuous	1.42326
+age	continuous	sum	7668	69	1.53877e-06	8.465e-07	1692	True	x23_line_continuous	1.81781
+age	continuous	sum	7670	104	3.96807e-09	3.5e-09	6	False	x23_line_continuous	1.13374
+age	continuous	sum	7672	42	5.14133e-07	3.935e-07	786	True	x23_line_continuous	1.30656
+age	continuous	sum	8490	82	3.45648e-07	2.985e-07	596	True	x23_line_continuous	1.15795
+age	continuous	sum	8491	671	7.92752e-09	1.05e-08	20	False	x23_line_continuous	0.755002
+age	continuous	sum	11987	38	3.05518e-08	2.5e-08	49	False	x23_line_continuous	1.22207
+age	continuous	sum	11991	591	6.38889e-09	4e-09	7	False	x23_line_continuous	1.59722
+dx_year	continuous	sum	6662	117	3.00545e-06	2.6385e-06	5276	True	x23_line_continuous	1.13908

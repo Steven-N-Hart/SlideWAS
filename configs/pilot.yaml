@@ -1,0 +1,94 @@
+# Every constant of the pilot. Change it here, nowhere else.
+task: T2                 # ER status
+cohort: tcga_brca
+encoder: conch_v15
+
+paths:
+  W: ${SLIDEWAS_DATA}/aim1
+  S: ${SLIDEWAS_DATA}/slidewas/pilot/v2      # v1 holds the first run
+  codebook_dir: ${SLIDEWAS_DATA}/slidewas/pilot/v1/w1
+  embeddings: ${SLIDEWAS_DATA}/aim1/packed/v1/tcga_brca/conch_v15.npy
+  embeddings_provenance: ${SLIDEWAS_DATA}/aim1/packed/v1/tcga_brca/conch_v15.npy.provenance.json
+  index: ${SLIDEWAS_DATA}/aim1/packed/v1/tcga_brca/conch_v15_index.tsv
+  bags: ${SLIDEWAS_DATA}/aim1/bags/v1/tcga_brca/bags.tsv
+  labels: ${SLIDEWAS_DATA}/aim1/labels/v1/tcga_labels.parquet
+  folds: ${SLIDEWAS_DATA}/aim1/splits/v1/tcga_folds.tsv
+  predictions: ${SLIDEWAS_DATA}/aim1/predictions/v2
+
+n_tiles: 4074948
+dim: 768
+n_folds: 5
+
+pq:
+  library: faiss          # faiss.ProductQuantizer: k-means in each part
+  parts: 16               # 16 parts of 48 features
+  nbits: 8                # 256 codewords in each part
+  niter: 25
+  # Fit on every tile: no subsample (FAISS would otherwise use 256 points per center).
+  max_points_per_centroid: 1000000
+  seed_purpose: slidewas_pilot_pq   # aim1.seeds.seed(purpose, cohort=cohort)
+
+remap:
+  tie_class: 1            # a codeword with equal shares in both classes goes to ER-positive
+  weighting: patient      # mean of per-patient shares (v1: tile tallies)
+
+filters:                  # name -> most disagreeing votes kept (null = no filter)
+  PQ-RM: null
+  PQ-RMe0: 0
+  PQ-RMe1: 1
+  PQ-RMe2: 2
+  PQ-RMe3: 3
+
+scan:
+  model: site_lrt         # y ~ site + share against y ~ site, likelihood ratio (v1: y ~ share, Wald)
+  min_carriers: 20        # training patients that carry the word
+  max_iter: 50
+  tol: 1.0e-8
+  n_permutations: 100
+  perm_purpose: slidewas_pilot_perm
+  fdr: 0.05
+
+score:
+  p_thresholds: [1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 5.0e-2]
+
+references:               # A0 scores of T2 with CONCH v1.5 on the outer test folds
+  abmil: 0.894
+  mean: 0.867
+  tolerance: 0.0005
+
+bootstrap:
+  n: 2000
+  purpose: slidewas_pilot_bootstrap
+
+verdict:
+  fail_below: 0.77
+  works_at: 0.82
+
+# X14: codebook transfer across studies (CONCH v1.5 packed arrays).
+transfer:
+  studies:
+    bcnb:
+      path: ${SLIDEWAS_DATA}/aim1/packed/v1/bcnb/conch_v15.npy
+      index: ${SLIDEWAS_DATA}/aim1/packed/v1/bcnb/conch_v15_index.tsv
+      stratum: breast
+    cptac_brca:
+      path: ${SLIDEWAS_DATA}/aim1/packed/v1/cptac_brca/conch_v15.npy
+      index: ${SLIDEWAS_DATA}/aim1/packed/v1/cptac_brca/conch_v15_index.tsv
+      stratum: breast
+    herohe:
+      path: ${SLIDEWAS_DATA}/aim1/packed/v1/herohe/conch_v15.npy
+      index: ${SLIDEWAS_DATA}/aim1/packed/v1/herohe/conch_v15_index.tsv
+      stratum: breast
+    camelyon16:
+      path: ${SLIDEWAS_DATA}/aim1/packed/v1/camelyon16/conch_v15.npy
+      index: ${SLIDEWAS_DATA}/aim1/packed/v1/camelyon16/conch_v15_index.tsv
+      stratum: lymph_node
+    camelyon17:
+      path: ${SLIDEWAS_DATA}/aim1/packed/v1/camelyon17/conch_v15.npy
+      index: ${SLIDEWAS_DATA}/aim1/packed/v1/camelyon17/conch_v15_index.tsv
+      stratum: lymph_node
+  budget: 400000          # tiles drawn to fit a codebook, split by stratum then study
+  slide_cap: 2000         # most tiles one slide contributes (recorded in provenance)
+  floor: 0.80
+  purity_margin: 0.01
+  reference: {coverage: 0.802, gigapath: 0.461, virchow2: 0.577}
