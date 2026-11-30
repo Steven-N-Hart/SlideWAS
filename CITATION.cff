@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: SlideWAS
+abstract: >-
+  Code behind the paper "Slide-wide association studies using whole-slide images and a label-free tile vocabulary".
+  A codebook fitted once, with no labels, codes every tile's foundation-model embedding into a 3-byte
+  product-quantization string. A patient is the share of their tiles in each string. Every string is tested for
+  association with any binary, continuous or survival trait, with a saddlepoint null that permutes the trait
+  within site.
+authors:
+  - given-names: Steven N.
+    family-names: Hart
+    orcid: "https://orcid.org/0000-0001-7714-2734"
+    affiliation: Mayo Clinic
+  - given-names: Marwan
+    family-names: Abbas
+    orcid: "https://orcid.org/0009-0003-2557-8343"
+    affiliation: Mayo Clinic
+  - given-names: Thomas
+    family-names: Tavolara
+    orcid: "https://orcid.org/0000-0001-6455-3120"
+    affiliation: Mayo Clinic
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Steven-N-Hart/SlideWAS"
+keywords:
+  - computational pathology
+  - whole-slide images
+  - phenome-wide association study
+  - product quantization
+  - foundation models
