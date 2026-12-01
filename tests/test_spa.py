@@ -229,3 +229,23 @@ def test_normal_tail_inside_cutoff():
     res = spa.scan(X, "binary", sidx, X == 0, y=y, cutoff=np.inf)
     cap = 1 / (1 + res["z"] ** 2)
     assert np.allclose(res["p_two"], np.minimum(1, 2 * np.minimum(ndtr(-np.abs(res["z"])), cap)))
+
+
+def test_single_class_site_is_a_constant():
+    """A site whose patients are all positives (or all negatives) adds a fixed amount to T under permutation within
+    site, so adding one leaves every tail unchanged. (X30: a global permutation can leave a small site with one
+    class; T counted its sum while the CGF and the edges left the site out, and the tails broke down.)"""
+    rng = np.random.default_rng(11)
+    n = 240
+    sidx = np.repeat(np.arange(4), 60)
+    y = (rng.random(n) < 0.4).astype(float)
+    X = rng.dirichlet(np.ones(30), size=n)          # dense shares, like a few dozen clusters
+    ref = spa.scan(X, "binary", sidx, X == 0, y=y)
+    for fill in (1.0, 0.0):
+        Xa = np.vstack([X, rng.dirichlet(np.ones(30), size=4)])
+        ya = np.concatenate([y, np.full(4, fill)])
+        sa = np.concatenate([sidx, np.full(4, 4)])
+        res = spa.scan(Xa, "binary", sa, Xa == 0, y=ya)
+        np.testing.assert_allclose(res["z"], ref["z"], rtol=1e-10)
+        np.testing.assert_allclose(res["p_two"], ref["p_two"], rtol=1e-8)
+        assert res["spa_ok"].tolist() == ref["spa_ok"].tolist()

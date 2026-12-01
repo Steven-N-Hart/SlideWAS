@@ -365,7 +365,9 @@ def hyper_tails(X: np.ndarray, y: np.ndarray, sidx: np.ndarray, z: np.ndarray, b
     upper, lower, ok = _start(z)
     todo = np.flatnonzero(np.isfinite(z) & (np.abs(z) >= cutoff))
     todo = todo[np.argsort((~base[:, todo]).sum(0), kind="stable")]   # similar carrier counts share a chunk
-    T = y @ X
+    k_site, n_site = np.bincount(sidx, y, S), np.bincount(sidx, minlength=S)
+    mixed = ((k_site > 0) & (k_site < n_site))[sidx]                # a site with one class adds a constant to T,
+    T = y[mixed] @ X[mixed]                                         # which the CGF and the edges leave out
     for start in range(0, len(todo), chunk):
         cols = todo[start:start + chunk]
         sites = _hyper_sites(X[:, cols], y, sidx, base[:, cols], S)

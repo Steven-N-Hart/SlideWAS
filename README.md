@@ -40,7 +40,8 @@ also need PyTorch 2.11, openslide-python 1.4.6, h5py 3.16 and [Trident](https://
 (commit `f3eb7f3`): `x4_tiles`, `x8_controls`, `x8_referees`, `x11_attention`, `x12_abmil`, `x12_exact`,
 `x12_mean`, `x12_tiles`, `x13_line`, `x17_embed`, `x18_embed`, `x20_exact`, `x21_external`, `x22_exact`,
 `x23_line_continuous`, `x28_kmeans`, and the tile panels of `fig1_overview` and `fig5_histology`. Reading the Excel
-label tables (`x12_labels`, `x21_external`) needs openpyxl 3.1.5.
+label tables (`x12_labels`, `x21_external`) needs openpyxl 3.1.5. The Leiden clustering of `x30_hpl codes` needs
+igraph 1.0.0 and leidenalg 0.12.0.
 
 ## Data
 
@@ -74,12 +75,12 @@ Each step reads the outputs of earlier steps from `$S` and stops if one is missi
 | Strings and code length | `x4_strings`, `x4_tiles`, `x8_referees`, `x5_capq`, `x6_opq_frontier`, `x8_coverage`, `x8_purity`, `x8_checks`, `x8_controls` |
 | Labels and the scan | `x12_labels`, `x13_line`, `x23_line_continuous`, `x9_permtest`, `x12_phewas`, `x12_exact`, `x12_replication`, `x12_null_rules` |
 | Prediction and baselines | `x10_tasks`, `x10_summary`, `x11_attention`, `x11_overlap`, `x11_site`, `x12_mean`, `x12_abmil`, `x12_cost` |
-| Summaries, concordance and external cohorts | `x12_summary`, `x12_tiles`, `x13_summary`, `x25_splithalf`, `x21_external` |
+| Summaries, concordance and external cohorts | `x12_summary`, `x12_tiles`, `x13_summary`, `x25_splithalf`, `x21_external`, `x31_associations` |
 | Codebooks fitted on other studies | `x14_fit`, `x14_verdict`, `x14_intervals`, `x14_reference`, `x15_seed2`, `x15_compare` |
 | Tile orientation | `x17_embed`, `x17_agree`, `x17_mirror`, `x18_embed`, `x18_codes`, `x18_eval`, `x18_compare`, `x16_reference`, `x18_reference` |
 | Somatic mutations | `x20_mutations`, `x20_exact`, `x20_summary` |
 | Gene expression | `x22_expression`, `x22_summary`, `x22_exact`, `x22_splithalf`, `x22_timing`, `x27_adjusted` |
-| Other encoders and k-means | `x24_encoder`, `x28_kmeans` |
+| Other encoders, k-means and HPL clusters | `x24_encoder`, `x28_kmeans`, `x30_hpl` |
 | Figures and tables | `fig1_overview` to `fig6_expression`, `ed1_length`, `ed2_external`, `ed3_orientation`, `ed_site`, `ed4_stability`, `x20_figure`, `tables` |
 
 The figure and table steps write to `paper/figures` and `paper/tables`. The modules `x1_bits`, `x2_codeword_swas`,

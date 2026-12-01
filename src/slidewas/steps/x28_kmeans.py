@@ -310,16 +310,23 @@ def phenome_calls(kind: str, t: pd.DataFrame, thr: float) -> pd.Series:
 
 
 def cmd_scan(arm: str, jobs: int):
-    from slidewas.steps.x12_phewas import MIN_CARRIERS
-    from slidewas.steps.x26_subsample import trait_list
     cfg = load_config()
     out = out_dir(cfg, f"{STEP}/scan_{arm}")
+    codes = arm_codes(cfg, arm)
+    scan_ids(cfg, arm_ids(cfg, arm), out, arm, [codes] if codes else [], jobs, "X28 scan")
+
+
+def scan_ids(cfg: dict, ids: np.ndarray, out: Path, arm: str, code_inputs: list, jobs: int, step: str):
+    """The 43-trait scan of tile labels `ids` (one per tile), written to out: tables.parquet, traits.tsv,
+    replication.parquet and summary.json."""
+    from slidewas.steps.x12_phewas import MIN_CARRIERS
+    from slidewas.steps.x26_subsample import trait_list
     co = load_cohort({**cfg, "task": "T2"})
     labels = pd.read_parquet(step_dir(cfg, "x12_labels") / "labels.parquet")
     if not (co.patients.patient_id.to_numpy() == labels.patient_id.to_numpy()).all():
         raise ValueError("The label table and the cohort list the patients in another order.")
     site, fold = co.patients.site.to_numpy(), co.patients.outer_fold.to_numpy()
-    H, _ = string_shares(arm_ids(cfg, arm), co.tile_patient, len(co.patients), MIN_CARRIERS)
+    H, _ = string_shares(ids, co.tile_patient, len(co.patients), MIN_CARRIERS)
     plan = trait_list(cfg)
     inp = {r.run: trait_inputs(cfg, co, labels, r.run, r.kind) for r in plan.itertuples()}
     t0 = time.time()
@@ -353,11 +360,10 @@ def cmd_scan(arm: str, jobs: int):
             "binary_replication": {"checked": int(bt.rep_checked.sum()), "same_direction": int(bt.rep_same.sum()),
                                    "p05": int(bt.rep_p05.sum())},
             "seconds": round(time.time() - t0)}
-    codes = arm_codes(cfg, arm)
-    inputs = [step_dir(cfg, "x12_labels") / "labels.parquet"] + ([codes] if codes else [])
+    inputs = [step_dir(cfg, "x12_labels") / "labels.parquet"] + list(code_inputs)
     for f in ("tables.parquet", "traits.tsv", *(["replication.parquet"] if reps else [])):
-        write_provenance(out / f, inputs, {"step": "X28 scan", "arm": arm})
-    write_json(out / "summary.json", summ, inputs, {"step": "X28 scan", "arm": arm})
+        write_provenance(out / f, inputs, {"step": step, "arm": arm})
+    write_json(out / "summary.json", summ, inputs, {"step": step, "arm": arm})
     pd.set_option("display.width", 250)
     print(traits.to_string(index=False))
     print(json.dumps(summ, indent=1))
